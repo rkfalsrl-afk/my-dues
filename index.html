@@ -750,6 +750,127 @@ button:disabled{opacity:.42;cursor:default}
 .sync-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sync-btns .btn{min-height:44px;padding:0 10px}
 .sync-btns .btn.full{grid-column:1 / -1}
+
+/* 회원 납부 보기 전환 (월별 체크 · 미납 한눈에) */
+.seg{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  background:var(--fill);
+  padding:4px;
+  border-radius:14px;
+}
+.seg-btn{
+  min-height:42px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--quiet);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.seg-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgb(16 24 40 / .08)}
+.pane{display:flex;flex-direction:column;gap:12px}
+
+/* 미납 한눈에 */
+.unpaid-controls{display:flex;flex-direction:column;gap:8px}
+.unpaid-start{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.unpaid-start label{font-size:13px;font-weight:600;color:var(--quiet);flex:0 0 auto}
+.unpaid-start-ctl{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0}
+.unpaid-start-ctl .mnav{
+  width:40px;height:40px;border-radius:999px;background:var(--fill-strong);
+  display:grid;place-items:center;flex:0 0 auto;color:var(--text);
+}
+.unpaid-month-input{flex:1 1 auto;min-width:0;min-height:40px;padding:6px 8px;text-align:center;font-weight:700}
+.unpaid-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ustat{background:var(--fill);border-radius:var(--r-in);padding:10px 12px;min-width:0}
+.ustat .k{font-size:12px;color:var(--quiet);margin-bottom:2px}
+.ustat .v{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ustat.wide{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ustat.wide .v{font-size:22px;color:var(--warn);min-width:0}
+.unpaid-actions{display:flex;gap:8px;flex-wrap:wrap}
+.unpaid-actions .btn{flex:1 1 auto;min-height:44px;padding:0 12px}
+.unpaid-actions .btn.primary{flex:2 1 auto}
+.unpaid-list{display:flex;flex-direction:column;gap:8px}
+.unpaid-card{background:var(--fill);border-radius:var(--r-in);padding:12px;display:flex;flex-direction:column;gap:10px}
+.unpaid-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.unpaid-name{font-size:15px;font-weight:700}
+.unpaid-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.unpaid-amt{margin-left:auto;font-size:15px;font-weight:700;color:var(--warn);white-space:nowrap}
+.unpaid-chips{display:flex;flex-wrap:wrap;gap:6px}
+.uchip{
+  min-height:36px;padding:0 12px;border-radius:999px;
+  background:var(--card);color:var(--warn);
+  font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;
+  box-shadow:inset 0 0 0 1.5px var(--warn-bg);
+}
+.uchip:hover,.uchip:focus-visible{background:var(--warn-bg)}
+.uall{
+  min-height:36px;padding:0 12px;border-radius:999px;
+  background:var(--in-bg);color:var(--in);
+  font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.glyph.xs{width:14px;height:14px}
+.unpaid-done-msg{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--in-bg);color:var(--in);border-radius:var(--r-in);padding:12px;font-size:14px;font-weight:700;text-align:center}
+.done-fold{background:var(--fill);border-radius:var(--r-in);padding:0 12px}
+.done-fold summary{
+  list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:14px;font-weight:700;color:var(--text);
+}
+.done-fold summary::-webkit-details-marker{display:none}
+.done-fold summary .done-count{font-size:13px;font-weight:700;color:var(--in);background:var(--in-bg);padding:2px 9px;border-radius:999px;margin-left:auto}
+.done-fold summary .done-arrow{transition:transform 140ms ease-out;color:var(--quiet);flex:0 0 auto}
+.done-fold[open] summary .done-arrow{transform:rotate(90deg)}
+.done-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px}
+.done-pill{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--card);color:var(--in);font-size:13px;font-weight:600}
+.type-toggle.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.type-toggle.three button{font-size:13px;padding:0 4px;min-height:40px}
+
+/* 대여·상환 */
+.loan-title{display:inline-flex;align-items:center;gap:6px}
+.loan-title .glyph{color:var(--warn)}
+.loan-card{border-radius:var(--r-card);background:var(--fill);padding:14px;display:flex;flex-direction:column;gap:10px}
+.loan-k{font-size:12px;color:var(--quiet);margin-bottom:2px}
+.loan-big{font-size:26px;font-weight:700;line-height:1.15;color:var(--warn);letter-spacing:-0.01em;overflow-wrap:anywhere}
+.loan-big.zero{color:var(--in)}
+.loan-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.loan-mini-box{background:var(--card);border-radius:var(--r-in);padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.loan-mini-box .k{font-size:12px;color:var(--quiet)}
+.loan-mini-box .v{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loan-mini-box .v.in{color:var(--in)}
+.loan-list{display:flex;flex-direction:column;gap:8px}
+.loan-row{background:var(--card);border-radius:var(--r-in);padding:12px;display:flex;flex-direction:column;gap:8px}
+.loan-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.loan-name{font-size:15px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.loan-amt{font-size:15px;font-weight:700;color:var(--warn);white-space:nowrap;margin-left:auto}
+.loan-row-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.loan-meta{font-size:12px;color:var(--quiet)}
+.loan-pay{min-height:40px;padding:0 14px;flex:0 0 auto;font-size:13px}
+.loan-empty{font-size:13px;color:var(--quiet);text-align:center;padding:6px 4px;line-height:1.5}
+.loan-badge{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  min-height:42px;padding:0 12px;border-radius:var(--r-in);
+  background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:700;text-align:left;
+}
+.loan-badge-l{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.loan-input-hint{margin-top:0}
+
+/* 기존 대여(잔액 제외) 체크박스 · 행 배지 */
+.check-row{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--fill);border-radius:var(--r-in);padding:12px;cursor:pointer;
+}
+.check-row input[type="checkbox"]{
+  appearance:auto;-webkit-appearance:auto;
+  width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;accent-color:#162238;
+}
+.check-row strong{display:block;font-size:14px;font-weight:700}
+.check-row .hint{display:block;margin-top:2px}
+.tag.skip{background:var(--warn-bg);color:var(--warn)}
 </style>
 </head>
 <body>
@@ -776,6 +897,7 @@ button:disabled{opacity:.42;cursor:default}
   <symbol id="glyph-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.7 8.5 5.25 5.25 0 0 1 17.5 19Z"/></symbol>
   <symbol id="glyph-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8M21 4v4h-4M3 20v-4h4"/></symbol>
   <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></symbol>
+  <symbol id="glyph-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
 </svg>
 
 <div class="app">
@@ -870,39 +992,100 @@ button:disabled{opacity:.42;cursor:default}
       <button type="button" class="pill" data-filter="in">입금</button>
       <button type="button" class="pill" data-filter="out">출금</button>
     </div>
+    <button type="button" class="loan-badge" id="loanBadge" style="display:none" aria-label="빌려준 돈 미상환 보기"></button>
     <div class="list" id="txList"></div>
   </section>
 
   <!-- TAB 2: MEMBERS -->
   <section class="card" id="panelMembers" style="display:none">
-    <div class="month-bar">
-      <div class="month-nav">
-        <button type="button" id="prevMonth2" aria-label="이전 달"><svg class="glyph sm"><use href="#glyph-chevron-left"></use></button>
-        <div class="month-title" id="monthTitle2">2026년 12월</div>
-        <button type="button" id="nextMonth2" aria-label="다음 달"><svg class="glyph sm"><use href="#glyph-chevron-right"></use></svg></button>
+    <div class="seg" id="memberViewSeg" role="tablist" aria-label="회원 납부 보기">
+      <button type="button" class="seg-btn active" data-mview="month" role="tab" aria-selected="true">
+        <svg class="glyph sm"><use href="#glyph-check-circle"></use></svg>월별 체크
+      </button>
+      <button type="button" class="seg-btn" data-mview="unpaid" role="tab" aria-selected="false">
+        <svg class="glyph sm"><use href="#glyph-chart-bar"></use></svg>미납 한눈에
+      </button>
+    </div>
+
+    <div class="pane" id="memberMonthView">
+      <div class="month-bar">
+        <div class="month-nav">
+          <button type="button" id="prevMonth2" aria-label="이전 달"><svg class="glyph sm"><use href="#glyph-chevron-left"></use></svg></button>
+          <div class="month-title" id="monthTitle2">2026년 12월</div>
+          <button type="button" id="nextMonth2" aria-label="다음 달"><svg class="glyph sm"><use href="#glyph-chevron-right"></use></svg></button>
+        </div>
+        <button type="button" class="btn" id="btnAddMember" style="min-height:40px;padding:0 12px">
+          <svg class="glyph sm"><use href="#glyph-plus"></use></svg>회원 추가
+        </button>
       </div>
-      <button type="button" class="btn" id="btnAddMember" style="min-height:40px;padding:0 12px">
-        <svg class="glyph sm"><use href="#glyph-plus"></use></svg>회원 추가
-      </button>
+      <div class="member-bulk">
+        <button type="button" class="btn in" id="btnBulkPayAll">
+          <svg class="glyph sm"><use href="#glyph-check-circle"></use></svg>전원 납부 체크
+        </button>
+        <button type="button" class="btn" id="btnBulkClearAll">
+          이번 달 전체 취소
+        </button>
+        <button type="button" class="btn" id="btnMemberReport">
+          미납 안내문
+        </button>
+      </div>
+      <div class="member-summary">
+        <span id="memberSummaryText">납부 0 / 0명</span>
+        <span id="memberSummaryAmt">0원</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="memberProgress" style="width:0%"></div></div>
+      <div class="list" id="memberList"></div>
+      <div class="hint" id="memberSyncHint">전원 납부를 한 번 누른 뒤 안 낸 분만 톡 눌러 빼면 1초면 끝나요.</div>
     </div>
-    <div class="member-bulk">
-      <button type="button" class="btn in" id="btnBulkPayAll">
-        <svg class="glyph sm"><use href="#glyph-check-circle"></use></svg>전원 납부 체크
-      </button>
-      <button type="button" class="btn" id="btnBulkClearAll">
-        이번 달 전체 취소
-      </button>
-      <button type="button" class="btn" id="btnMemberReport">
-        미납 안내문
-      </button>
+
+    <div class="pane" id="memberUnpaidView" style="display:none">
+      <div class="unpaid-controls">
+        <div class="filter-row" id="unpaidRanges" role="group" aria-label="조회 기간 선택">
+          <button type="button" class="pill" data-range="3">최근 3개월</button>
+          <button type="button" class="pill" data-range="6">최근 6개월</button>
+          <button type="button" class="pill" data-range="12">최근 12개월</button>
+          <button type="button" class="pill active" data-range="all">전체</button>
+        </div>
+        <div class="unpaid-start">
+          <label for="unpaidStart">시작 월</label>
+          <div class="unpaid-start-ctl">
+            <button type="button" class="mnav" id="unpaidStartPrev" aria-label="시작 월 한 달 앞으로"><svg class="glyph sm"><use href="#glyph-chevron-left"></use></svg></button>
+            <input type="month" id="unpaidStart" class="input unpaid-month-input" placeholder="2026-12" aria-label="조회 시작 월">
+            <button type="button" class="mnav" id="unpaidStartNext" aria-label="시작 월 한 달 뒤로"><svg class="glyph sm"><use href="#glyph-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="hint" id="unpaidPeriodText">조회 기간: 2026년 12월 (1개월)</div>
+      </div>
+
+      <div class="unpaid-summary" id="unpaidSummary">
+        <div class="ustat">
+          <div class="k">미납 회원</div>
+          <div class="v" id="unpaidSumMembers">0명</div>
+        </div>
+        <div class="ustat">
+          <div class="k">미납 건수 (회원×월)</div>
+          <div class="v" id="unpaidSumCount">0건</div>
+        </div>
+        <div class="ustat wide">
+          <div class="k">총 미납 금액</div>
+          <div class="v" id="unpaidSumAmt">0원</div>
+        </div>
+      </div>
+
+      <div class="unpaid-actions">
+        <button type="button" class="btn primary" id="btnCopyUnpaidAll">
+          <svg class="glyph sm"><use href="#glyph-share"></use></svg>누적 미납 안내문 복사
+        </button>
+        <button type="button" class="btn" id="btnOpenUnpaidAll">미리보기</button>
+      </div>
+      <div class="switch-row" id="unpaidHideNamesRow">
+        <span>이름 가리기 (개별 톡용 문구)</span>
+        <button type="button" class="switch" id="unpaidHideNames" role="switch" aria-checked="false" aria-label="누적 미납 안내문 이름 가리기"></button>
+      </div>
+      <div class="hint" id="unpaidHint">월 칩을 누르면 그 달 납부 완료로 바뀌어요. 잘못 눌렀으면 아래 되돌리기를 누르세요.</div>
+      <div class="unpaid-list" id="unpaidList"></div>
+      <div id="unpaidDoneWrap"></div>
     </div>
-    <div class="member-summary">
-      <span id="memberSummaryText">납부 0 / 0명</span>
-      <span id="memberSummaryAmt">0원</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="memberProgress" style="width:0%"></div></div>
-    <div class="list" id="memberList"></div>
-    <div class="hint" id="memberSyncHint">전원 납부를 한 번 누른 뒤 안 낸 분만 톡 눌러 빼면 1초면 끝나요.</div>
   </section>
 
   <!-- TAB 3: STATS -->
@@ -912,6 +1095,22 @@ button:disabled{opacity:.42;cursor:default}
       <div class="stat-box"><div class="k">누적 입금</div><div class="v in" id="statTotalIn">0원</div></div>
       <div class="stat-box"><div class="k">누적 출금</div><div class="v out" id="statTotalOut">0원</div></div>
     </div>
+
+    <h2 class="section-title" style="margin-top:6px">
+      <span class="loan-title"><svg class="glyph sm"><use href="#glyph-coins"></use></svg>빌려준 돈 (미상환)</span>
+    </h2>
+    <div class="loan-card" id="loanCard">
+      <div class="loan-top">
+        <div class="loan-k">현재 미상환 잔액</div>
+        <div class="loan-big" id="loanOutstanding">0원</div>
+      </div>
+      <div class="loan-mini">
+        <div class="loan-mini-box"><span class="k">누적 대여</span><span class="v" id="loanTotalLoan">0원</span></div>
+        <div class="loan-mini-box"><span class="k">누적 상환</span><span class="v in" id="loanTotalRepay">0원</span></div>
+      </div>
+      <div class="loan-list" id="loanList"></div>
+    </div>
+    <div class="hint" id="loanHint">분류 '대여'로 나간 돈과 '상환'으로 돌아온 돈을 대상 이름 기준으로 합산해 보여줘요. 날짜가 달라도 이름이 같으면 한 줄로 모여요.</div>
 
     <h2 class="section-title" style="margin-top:6px">최근 6개월 입금 · 출금</h2>
     <div class="bars" id="chartBars"></div>
@@ -970,9 +1169,17 @@ button:disabled{opacity:.42;cursor:default}
       <div class="quick-row" id="txCatChips"></div>
     </div>
     <div class="field">
-      <label for="txMember">회원 (선택)</label>
+      <label for="txMember" id="txMemberLabel">회원 (선택)</label>
       <select id="txMember" class="input"></select>
+      <div class="hint loan-input-hint" id="txLoanHint" style="display:none">대여·상환은 대상 이름이 꼭 필요해요. 회원을 고르거나 메모에 이름을 적어 주세요. 예전 대여 건은 날짜를 오늘·대략 날짜로 두고 메모에 참고만 적어 두셔도 됩니다.</div>
     </div>
+    <label class="check-row" id="txSkipRow" style="display:none">
+      <input type="checkbox" id="txSkipBalance">
+      <span>
+        <strong>기존 대여 기록만 (현재 잔액에서 빼지 않음)</strong>
+        <span class="hint">이미 통장 잔액을 맞춰 둔 예전 대여를 정리할 때 체크하세요. 잔액·월 합계는 그대로 두고 빌려준 돈 목록에만 더해져요.</span>
+      </span>
+    </label>
     <div class="field">
       <label for="txDate">날짜</label>
       <input id="txDate" class="input" type="date">
@@ -1042,9 +1249,10 @@ button:disabled{opacity:.42;cursor:default}
       <h2 id="reportTitle">카톡방 복붙용 안내문</h2>
       <button type="button" class="row-edit-btn" data-close="reportOverlay" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
     </div>
-    <div class="type-toggle">
-      <button type="button" id="repTabSettle" class="active in">월말 정산 보고</button>
+    <div class="type-toggle three">
+      <button type="button" id="repTabSettle" class="active in">월말 정산</button>
       <button type="button" id="repTabUnpaid" class="out">미납 안내문</button>
+      <button type="button" id="repTabMulti" class="out">누적 미납</button>
     </div>
     <div class="switch-row" id="repHideNamesRow" style="display:none">
       <span>미납자 이름 가리기 (개별 톡용 문구)</span>
@@ -1216,8 +1424,8 @@ button:disabled{opacity:.42;cursor:default}
   const MEM_PREFIX = 'dues_mem_';
   const PAID_PREFIX = 'dues_paid_';
   const IMG_PREFIX = 'dues_img_';
-  const IN_CATS = ['회비', '찬조', '이월', '이자', '기타수입'];
-  const OUT_CATS = ['식비·모임', '경조사', '물품·대관', '운영비', '기타지출'];
+  const IN_CATS = ['회비', '찬조', '이월', '이자', '기타수입', '상환'];
+  const OUT_CATS = ['식비·모임', '경조사', '물품·대관', '운영비', '기타지출', '대여'];
 
   const pad = n => String(n).padStart(2, '0');
   const todayStr = () => {
@@ -1289,7 +1497,11 @@ button:disabled{opacity:.42;cursor:default}
     reportMode: 'settle',
     pendingConfirm: null,
     undoFn: null,
-    toastTimer: null
+    toastTimer: null,
+    mview: sessionStorage.getItem('dues_mview') === 'unpaid' ? 'unpaid' : 'month',
+    unpaidRange: sessionStorage.getItem('dues_unpaid_range') || 'all',
+    unpaidStart: sessionStorage.getItem('dues_unpaid_start') || '',
+    hideNames: sessionStorage.getItem('dues_hide_names') === '1'
   };
 
   function getStateData() {
@@ -1370,6 +1582,358 @@ button:disabled{opacity:.42;cursor:default}
     }[ch]));
   }
 
+  /* =========================================================
+     미납 한눈에 · 대여/상환 (기존 dues_tx_* · dues_paid_* 구조 그대로)
+     ========================================================= */
+  function isPaidRecord(grpId, ym, memId) {
+    const rec = safeParse(localStorage.getItem(paidKey(grpId, ym, memId)), null);
+    return Boolean(rec && rec.paid);
+  }
+  function validYm(ym) { return /^\d{4}-\d{2}$/.test(String(ym || '')); }
+
+  /* 모임의 가장 이른 거래·납부 기록 월 (없으면 null) */
+  function groupEarliestYm(grp, gTxs) {
+    let min = null;
+    gTxs.forEach(t => {
+      const ym = (t.date || '').slice(0, 7);
+      if (validYm(ym) && (!min || ym < min)) min = ym;
+    });
+    const pref = PAID_PREFIX + grp.id + '_';
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(pref)) {
+        const ym = k.slice(pref.length, pref.length + 7);
+        if (validYm(ym) && (!min || ym < min)) min = ym;
+      }
+    }
+    return min;
+  }
+  function monthsBetween(start, end) {
+    const out = [];
+    let ym = start;
+    let guard = 0;
+    while (ym <= end && guard < 240) { out.push(ym); ym = addMonths(ym, 1); guard++; }
+    return out;
+  }
+  function monthShortLabel(ym, curYear) {
+    const y = Number(ym.slice(0, 4));
+    const m = Number(ym.slice(5, 7));
+    return y === curYear ? `${m}월` : `${String(y).slice(2)}.${m}월`;
+  }
+  /* 안내문용: 같은 해면 10·11·12월, 해가 넘어가면 25.12월·1월처럼 */
+  function monthsListText(yms, curYear) {
+    if (!yms.length) return '';
+    const allCur = yms.every(ym => Number(ym.slice(0, 4)) === curYear);
+    if (allCur) return yms.map(ym => Number(ym.slice(5, 7))).join('·') + '월';
+    return yms.map(ym => monthShortLabel(ym, curYear)).join('·');
+  }
+  function rangeText(start, end) {
+    return start === end ? fmtYm(start) : `${fmtYm(start)} ~ ${fmtYm(end)}`;
+  }
+  function resolveUnpaidStart(grp, gTxs, curYm) {
+    const earliest = groupEarliestYm(grp, gTxs) || curYm;
+    const mode = state.unpaidRange;
+    let start;
+    if (mode === 'custom') {
+      start = validYm(state.unpaidStart) ? state.unpaidStart : earliest;
+    } else if (mode === 'all' || !mode) {
+      start = earliest;
+    } else {
+      const n = Math.max(1, Number(mode) || 1);
+      start = addMonths(curYm, -(n - 1));
+      if (start < earliest) start = earliest;   /* 장부에 기록이 있는 첫 달부터만 센다 */
+    }
+    if (start > curYm) start = curYm;
+    return start;
+  }
+  function computeUnpaidSummary(grp, gMems, gTxs) {
+    const curYm = currentYm();
+    const end = curYm;
+    const start = resolveUnpaidStart(grp, gTxs, curYm);
+    const months = monthsBetween(start, end);
+    const curYear = Number(curYm.slice(0, 4));
+    const rows = [];
+    const doneMems = [];
+    let unpaidCount = 0, unpaidTotal = 0;
+    gMems.forEach(mem => {
+      const fee = Number(mem.fee ?? grp.defaultFee ?? 0);
+      if (!(fee > 0)) return;   /* 회비 0원 회원은 미납 계산에서 제외 */
+      const unpaid = months.filter(ym => !isPaidRecord(grp.id, ym, mem.id));
+      if (unpaid.length > 0) {
+        const total = unpaid.length * fee;
+        unpaidCount += unpaid.length;
+        unpaidTotal += total;
+        rows.push({ mem, fee, unpaid, total });
+      } else {
+        doneMems.push({ mem, paidCount: months.length });
+      }
+    });
+    return { start, end, months, rows, doneMems, unpaidMembers: rows.length, unpaidCount, unpaidTotal, curYear };
+  }
+
+  /* 미납 월 칩 하나/전체 완납 → 그 달 납부 체크 (장부 자동 기록 옵션 존중 · 되돌리기 토스트) */
+  function payMemberMonths(grp, mem, yms) {
+    if (!yms || yms.length === 0) return;
+    const curYm = currentYm();
+    const curYear = Number(curYm.slice(0, 4));
+    const fee = Number(mem.fee ?? grp.defaultFee ?? 0);
+    const backup = [];
+    const labels = [];
+    yms.forEach(ym => {
+      const pKey = paidKey(grp.id, ym, mem.id);
+      const prevRaw = localStorage.getItem(pKey);
+      const prev = safeParse(prevRaw, null);
+      if (prev && prev.paid) return;
+      const dt = ym === curYm ? todayStr() : `${ym}-01`;
+      let txId = null;
+      if (grp.autoSync !== false && fee > 0) {
+        txId = uid(TX_PREFIX);
+        localStorage.setItem(txId, JSON.stringify({
+          id: txId, groupId: grp.id, type: 'in', amount: fee, category: '회비',
+          memberId: mem.id, date: dt, memo: `${Number(ym.split('-')[1])}월 회비`, createdAt: Date.now()
+        }));
+      }
+      localStorage.setItem(pKey, JSON.stringify({ paid: true, date: dt, amount: fee, txId }));
+      backup.push({ pKey, prevRaw, txId });
+      labels.push(monthShortLabel(ym, curYear));
+    });
+    if (backup.length === 0) return;
+    const msg = backup.length === 1
+      ? `${mem.name}님 ${labels[0]} 납부 처리했어요`
+      : `${mem.name}님 ${backup.length}개월 전체 완납 처리했어요`;
+    showToast(msg, () => {
+      backup.forEach(b => {
+        if (b.prevRaw == null) localStorage.removeItem(b.pKey); else localStorage.setItem(b.pKey, b.prevRaw);
+        if (b.txId) localStorage.removeItem(b.txId);
+      });
+    });
+    markDirty();
+    render();
+  }
+
+  function renderUnpaidView(grp, gMems, gTxs) {
+    document.querySelectorAll('#memberViewSeg .seg-btn').forEach(btn => {
+      const active = btn.dataset.mview === state.mview;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    const isUnpaid = state.mview === 'unpaid';
+    document.getElementById('memberMonthView').style.display = isUnpaid ? 'none' : 'flex';
+    document.getElementById('memberUnpaidView').style.display = isUnpaid ? 'flex' : 'none';
+    if (!isUnpaid) return;
+
+    const sum = computeUnpaidSummary(grp, gMems, gTxs);
+    document.querySelectorAll('#unpaidRanges .pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.range === state.unpaidRange);
+    });
+    const startInput = document.getElementById('unpaidStart');
+    startInput.value = sum.start;
+    startInput.max = sum.end;
+    document.getElementById('unpaidPeriodText').textContent = `조회 기간: ${rangeText(sum.start, sum.end)} (${sum.months.length}개월)`;
+    document.getElementById('unpaidStartNext').disabled = sum.start >= sum.end;
+
+    document.getElementById('unpaidSumMembers').textContent = `${sum.unpaidMembers}명`;
+    document.getElementById('unpaidSumCount').textContent = `${sum.unpaidCount}건`;
+    document.getElementById('unpaidSumAmt').textContent = fmtWon(sum.unpaidTotal);
+
+    const list = document.getElementById('unpaidList');
+    list.innerHTML = '';
+    const doneWrap = document.getElementById('unpaidDoneWrap');
+    doneWrap.innerHTML = '';
+
+    if (gMems.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.innerHTML = '<div>등록된 회원이 없어요. 회원을 추가하면 월별 미납이 여기에 모여요.</div>';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn primary';
+      b.textContent = '회원 추가';
+      b.addEventListener('click', () => openMemModal(null));
+      empty.appendChild(b);
+      list.appendChild(empty);
+      return;
+    }
+
+    if (sum.rows.length === 0) {
+      const msg = document.createElement('div');
+      msg.className = 'unpaid-done-msg';
+      msg.innerHTML = '<svg class="glyph sm"><use href="#glyph-check-circle"></use></svg><span>조회 기간에 미납이 없어요. 전원 납부 완료!</span>';
+      list.appendChild(msg);
+    }
+
+    sum.rows.forEach(row => {
+      const card = document.createElement('div');
+      card.className = 'unpaid-card';
+      card.dataset.memberId = row.mem.id;
+
+      const head = document.createElement('div');
+      head.className = 'unpaid-head';
+      head.innerHTML = `
+        <span class="unpaid-name">${escapeHtml(row.mem.name)}</span>
+        <span class="unpaid-badge">${row.unpaid.length}개월 미납</span>
+        <span class="unpaid-amt">${fmtWon(row.total)}</span>
+      `;
+      card.appendChild(head);
+
+      const chips = document.createElement('div');
+      chips.className = 'unpaid-chips';
+      row.unpaid.forEach(ym => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'uchip';
+        b.dataset.ym = ym;
+        b.setAttribute('aria-label', `${row.mem.name}님 ${fmtYm(ym)} 납부 체크 완료`);
+        b.title = `${fmtYm(ym)} 납부 체크`;
+        b.innerHTML = `<svg class="glyph xs"><use href="#glyph-check"></use></svg><span>${monthShortLabel(ym, sum.curYear)}</span>`;
+        b.addEventListener('click', () => payMemberMonths(grp, row.mem, [ym]));
+        chips.appendChild(b);
+      });
+      if (row.unpaid.length >= 2) {
+        const all = document.createElement('button');
+        all.type = 'button';
+        all.className = 'uall';
+        all.dataset.memberId = row.mem.id;
+        all.setAttribute('aria-label', `${row.mem.name}님 ${row.unpaid.length}개월 전체 완납 처리`);
+        all.innerHTML = '<svg class="glyph xs"><use href="#glyph-check-circle"></use></svg><span>전체 완납</span>';
+        all.addEventListener('click', () => payMemberMonths(grp, row.mem, row.unpaid.slice()));
+        chips.appendChild(all);
+      }
+      card.appendChild(chips);
+      list.appendChild(card);
+    });
+
+    if (sum.doneMems.length > 0) {
+      const det = document.createElement('details');
+      det.className = 'done-fold';
+      det.id = 'unpaidDoneFold';
+      if (sum.rows.length === 0) det.open = true;
+      const sm = document.createElement('summary');
+      sm.innerHTML = `<span>모두 납부 완료</span><span class="done-count">${sum.doneMems.length}명</span><svg class="glyph sm done-arrow"><use href="#glyph-chevron-right"></use></svg>`;
+      det.appendChild(sm);
+      const dl = document.createElement('div');
+      dl.className = 'done-list';
+      sum.doneMems.forEach(d => {
+        const pill = document.createElement('span');
+        pill.className = 'done-pill';
+        pill.innerHTML = `<svg class="glyph xs"><use href="#glyph-check"></use></svg>${escapeHtml(d.mem.name)}`;
+        dl.appendChild(pill);
+      });
+      det.appendChild(dl);
+      doneWrap.appendChild(det);
+    }
+  }
+
+  /* 대여·상환: 날짜가 아니라 '대상 이름' 기준으로 묶어 총 대여 − 총 상환 = 남은 미상환 */
+  function normalizeLoanName(raw) {
+    let s = String(raw || '').replace(/\[[^\]]*\]/g, ' ');
+    s = s.replace(/[0-9][\d,]*\s*원?/g, ' ');
+    s = s.replace(/(대여금|대여|상환금|상환|빌려\s*준\s*돈|빌려\s*줬|빌려\s*줌|빌려준|빌려줌|빌려|차입금|차입|차용증|차용|갚은\s*돈|갚을\s*돈|갚음|갚기|갚|반환금|반환|돌려받음|돌려받기|입금|송금|회비|정산)/g, ' ');
+    const parts = s.split(/[\s,./:;·ㆍ()[\]{}<>"'“”‘’~!?+\-]+/)
+      .map(tok => tok.trim())
+      .filter(tok => tok && !/^(돈|건|금액|님|분|월|일|년|원)$/.test(tok))
+      .map(tok => {
+        let t = tok;
+        if (t.length >= 3) t = t.replace(/(에게서|에게|한테서|한테|로부터|께서|께|에서|와|과|이|가|은|는|을|를|도|의)$/g, '');
+        return t;
+      })
+      .filter(Boolean);
+    return parts.join(' ').trim();
+  }
+  function computeLoans(grp, gMems, gTxs) {
+    const memById = {};
+    gMems.forEach(m => { memById[m.id] = m; });
+    const map = new Map();
+    let totalLoan = 0, totalRepay = 0;
+    gTxs.forEach(t => {
+      const amt = Number(t.amount || 0);
+      if (!(amt > 0)) return;
+      const isLoan = t.type === 'out' && t.category === '대여';
+      const isRepay = t.type === 'in' && t.category === '상환';
+      if (!isLoan && !isRepay) return;
+      const mem = t.memberId ? memById[t.memberId] : null;
+      const rawMemo = String(t.memo || '').trim();
+      const name = mem ? String(mem.name || '').trim() : (normalizeLoanName(t.memo) || rawMemo || '이름 미지정');
+      const key = 'n:' + name;
+      if (!map.has(key)) map.set(key, { key, name, label: name, memberId: mem ? mem.id : '', loan: 0, repay: 0, count: 0 });
+      const b = map.get(key);
+      if (mem && !b.memberId) b.memberId = mem.id;
+      if (isLoan) { b.loan += amt; totalLoan += amt; }
+      else { b.repay += amt; totalRepay += amt; }
+      b.count++;
+    });
+    const buckets = [...map.values()].map(b => Object.assign({}, b, { outstanding: Math.max(0, b.loan - b.repay) }));
+    const open = buckets
+      .filter(b => b.outstanding > 0)
+      .sort((a, b) => b.outstanding - a.outstanding || a.label.localeCompare(b.label, 'ko'));
+    const outstanding = open.reduce((s, b) => s + b.outstanding, 0);
+    return { totalLoan, totalRepay, outstanding, open, buckets };
+  }
+  function repayLoanBucket(grp, b) {
+    const amt = Math.round(Number(b.outstanding || 0));
+    if (!(amt > 0)) return;
+    const txId = uid(TX_PREFIX);
+    const tx = {
+      id: txId, groupId: grp.id, type: 'in', amount: amt, category: '상환',
+      memberId: b.memberId || '', date: todayStr(), memo: `${b.label} 상환`, createdAt: Date.now()
+    };
+    localStorage.setItem(txId, JSON.stringify(tx));
+    showToast(`${b.label} 상환 ${fmtNum(amt)}원 처리했어요`, () => {
+      localStorage.removeItem(txId);
+    });
+    markDirty();
+    render();
+  }
+  function renderLoanSection(grp, loan) {
+    const badge = document.getElementById('loanBadge');
+    if (loan.outstanding > 0) {
+      badge.style.display = 'flex';
+      badge.innerHTML = `<span class="loan-badge-l"><svg class="glyph sm"><use href="#glyph-coins"></use></svg>빌려준 돈 미상환 ${fmtWon(loan.outstanding)}</span><svg class="glyph sm"><use href="#glyph-chevron-right"></use></svg>`;
+    } else {
+      badge.style.display = 'none';
+      badge.innerHTML = '';
+    }
+    const outEl = document.getElementById('loanOutstanding');
+    outEl.textContent = fmtWon(loan.outstanding);
+    outEl.classList.toggle('zero', loan.outstanding === 0);
+    document.getElementById('loanTotalLoan').textContent = fmtWon(loan.totalLoan);
+    document.getElementById('loanTotalRepay').textContent = fmtWon(loan.totalRepay);
+    const list = document.getElementById('loanList');
+    list.innerHTML = '';
+    if (loan.open.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'loan-empty';
+      empty.textContent = loan.totalLoan > 0
+        ? '빌려준 돈을 모두 돌려받았어요.'
+        : '아직 빌려준 돈 기록이 없어요. 출금 기록에서 분류를 대여로 고르면 여기에 모여요.';
+      list.appendChild(empty);
+      return;
+    }
+    loan.open.forEach(b => {
+      const row = document.createElement('div');
+      row.className = 'loan-row';
+      row.dataset.loanKey = b.key;
+      row.innerHTML = `
+        <div class="loan-row-top">
+          <span class="loan-name">${escapeHtml(b.label)}</span>
+          <span class="loan-amt">미상환 ${fmtWon(b.outstanding)}</span>
+        </div>
+        <div class="loan-row-bot">
+          <span class="loan-meta">대여 ${fmtWon(b.loan)} · 상환 ${fmtWon(b.repay)}</span>
+        </div>
+      `;
+      const payBtn = document.createElement('button');
+      payBtn.type = 'button';
+      payBtn.className = 'btn in loan-pay';
+      payBtn.dataset.loanKey = b.key;
+      payBtn.setAttribute('aria-label', `${b.label} 미상환 ${fmtWon(b.outstanding)} 전액 상환 처리`);
+      payBtn.innerHTML = '<svg class="glyph sm"><use href="#glyph-check-circle"></use></svg>상환 처리';
+      payBtn.addEventListener('click', () => repayLoanBucket(grp, b));
+      row.querySelector('.loan-row-bot').appendChild(payBtn);
+      list.appendChild(row);
+    });
+  }
+
   function render() {
     const { groups, txs, members } = getStateData();
     const grp = currentGroup(groups);
@@ -1401,6 +1965,7 @@ button:disabled{opacity:.42;cursor:default}
 
     let totalIn = 0, totalOut = 0, monthIn = 0, monthOut = 0;
     gTxs.forEach(t => {
+      if (t.skipBalance) return;   /* 기존 대여 정리분은 잔액·월 합계에서 제외 */
       const amt = Number(t.amount || 0);
       if (t.type === 'in') totalIn += amt;
       else totalOut += amt;
@@ -1476,6 +2041,7 @@ button:disabled{opacity:.42;cursor:default}
               <span>${escapeHtml(t.category || '기타')}</span>
               ${memName ? `<span class="tag">${escapeHtml(memName)}</span>` : ''}
               ${hasImg ? `<span class="tag photo">영수증</span>` : ''}
+              ${t.skipBalance ? `<span class="tag skip">기존 대여(잔액 제외)</span>` : ''}
             </div>
             <div class="row-sub">${escapeHtml(subParts.join(' · '))}</div>
           </div>
@@ -1548,6 +2114,8 @@ button:disabled{opacity:.42;cursor:default}
       });
     }
 
+    renderUnpaidView(grp, gMems, gTxs);
+
     document.getElementById('statTotalIn').textContent = fmtWon(totalIn);
     document.getElementById('statTotalOut').textContent = fmtWon(totalOut);
 
@@ -1558,6 +2126,7 @@ button:disabled{opacity:.42;cursor:default}
     const series = months.map(ym => {
       let sIn = 0, sOut = 0;
       gTxs.forEach(t => {
+        if (t.skipBalance) return;
         if ((t.date || '').startsWith(ym)) {
           if (t.type === 'in') sIn += Number(t.amount || 0);
           else sOut += Number(t.amount || 0);
@@ -1586,6 +2155,7 @@ button:disabled{opacity:.42;cursor:default}
     catList.innerHTML = '';
     const catMap = new Map();
     gTxs.forEach(t => {
+      if (t.skipBalance) return;
       const k = `${t.type}::${t.category || '기타'}`;
       catMap.set(k, (catMap.get(k) || 0) + Number(t.amount || 0));
     });
@@ -1609,6 +2179,8 @@ button:disabled{opacity:.42;cursor:default}
         catList.appendChild(item);
       });
     }
+
+    renderLoanSection(grp, computeLoans(grp, gMems, gTxs));
   }
 
   // Toggle single member
@@ -1745,8 +2317,8 @@ button:disabled{opacity:.42;cursor:default}
       if (/^\[[^\]]+\]\s*$/.test(line)) return true;
       // [입금] 30,000원 · [카카오뱅크] 12/22 10:15 입금 30,000원 · [카카오페이] 15,000원 결제 완료
       if (/^\[[^\]]+\]/.test(line) && /(\d[\d,]*\s*원|입금|출금|결제|승인|이체)/.test(line)) return true;
-      // 체크카드승인 12,000원 · 회비입금 30,000원 · KB국민카드 승인 42,500원
-      if (/\d[\d,]*\s*원/.test(line) && /(입금|출금|결제|승인|이체|송금|회비)/.test(line)) return true;
+      // 체크카드승인 12,000원 · 회비입금 30,000원 · KB국민카드 승인 42,500원 · 홍길동 100,000원 대여 · 홍길동 40,000원 상환
+      if (/\d[\d,]*\s*원/.test(line) && /(입금|출금|결제|승인|이체|송금|회비|대여|빌려|차입|상환|갚)/.test(line)) return true;
       return false;
     };
 
@@ -1799,13 +2371,19 @@ button:disabled{opacity:.42;cursor:default}
       }
       if (!amount) return;
 
-      // 입금 / 출금 판정 (취소·환불은 입금으로)
+      // 입금 / 출금 판정 (취소·환불은 입금으로 / 상환이면 입금으로)
       let type = 'out';
       if (/승인취소|결제취소|입금취소|취소\s*완료|환불/.test(noBal)) {
+        type = 'in';
+      } else if (/(상환|갚)/.test(noBal) && !/\[출금\]|출금|체크카드|카드승인|결제|이체출금/.test(noBal)) {
         type = 'in';
       } else if (/입금|회비입금|받기|송금받음/.test(noBal) && !/\[출금\]|출금|체크카드|카드승인|결제|이체출금/.test(noBal)) {
         type = 'in';
       }
+
+      // 대여·상환 키워드 (회비·식비 매칭보다 먼저 본다)
+      const isLoanWord = /(대여|빌려|차입|차용)/.test(noBal) && !/(대관|렌탈|숙소|펜션)/.test(noBal);
+      const isRepayWord = /(상환|갚)/.test(noBal);
 
       // 날짜
       let date = todayStr();
@@ -1841,23 +2419,29 @@ button:disabled{opacity:.42;cursor:default}
         .replace(/\s+/g, ' ')
         .trim();
       if (matchedMember && matchedMember.name) {
-        memo = memo.split(matchedMember.name).join(' ').replace(/\s+/g, ' ').trim();
+        memo = memo.split(matchedMember.name).join(' ')
+          .replace(/(^|\s)(에게서|에게|한테서|한테|께서|께|로부터)(?=\s|$)/g, ' ')
+          .replace(/\s+/g, ' ').trim();
       }
       if (!memo) {
-        if (type === 'in' && (matchedMember || /회비/.test(clean))) memo = `${monthNum}월 회비`;
+        if (type === 'in' && isRepayWord) memo = '상환';
+        else if (type === 'out' && isLoanWord) memo = '대여';
+        else if (type === 'in' && (matchedMember || /회비/.test(clean))) memo = `${monthNum}월 회비`;
         else memo = type === 'in' ? '입금' : '결제';
       }
       if (memo.length > 36) memo = memo.slice(0, 36) + '…';
 
       const category = type === 'in'
-        ? (matchedMember || /회비/.test(clean) ? '회비'
+        ? (isRepayWord ? '상환'
+          : (matchedMember || /회비/.test(clean) ? '회비'
           : (/찬조|후원|축의|조의/.test(clean) ? '찬조'
           : (/이월/.test(clean) ? '이월'
-          : (/이자/.test(clean) ? '이자' : '기타수입'))))
-        : (/식당|카페|커피|치킨|고기|마트|편의점|배민|쿠팡|식비|회식|음식|점심|저녁|식사|호프|술집|베이커리|빵|분식|국밥|고깃집/.test(clean) ? '식비·모임'
+          : (/이자/.test(clean) ? '이자' : '기타수입')))))
+        : (isLoanWord ? '대여'
+          : (/식당|카페|커피|치킨|고기|마트|편의점|배민|쿠팡|식비|회식|음식|점심|저녁|식사|호프|술집|베이커리|빵|분식|국밥|고깃집/.test(clean) ? '식비·모임'
           : (/축의|조의|부의|꽃|화환/.test(clean) ? '경조사'
-          : (/대관|렌탈|대여|예약|숙소|펜션|물품|용품|문구|인쇄|제작|구매/.test(clean) ? '물품·대관'
-          : (/관리비|수수료|세금|통신|교통|주차|택시|버스|지하철|운영/.test(clean) ? '운영비' : '기타지출'))));
+          : (/대관|렌탈|예약|숙소|펜션|물품|용품|문구|인쇄|제작|구매/.test(clean) ? '물품·대관'
+          : (/관리비|수수료|세금|통신|교통|주차|택시|버스|지하철|운영/.test(clean) ? '운영비' : '기타지출')))));
 
       results.push({
         id: `p_${idx}_${Date.now()}`,
@@ -1968,8 +2552,8 @@ button:disabled{opacity:.42;cursor:default}
       localStorage.setItem(txId, JSON.stringify(tx));
       createdTx.push(txId);
 
-      // If matched member paid dues, auto-check their payment for that month
-      if (item.type === 'in' && item.memberId) {
+      // If matched member paid dues, auto-check their payment for that month (상환·찬조 등은 회비 납부로 치지 않는다)
+      if (item.type === 'in' && item.memberId && item.category === '회비') {
         const ym = item.date.slice(0, 7);
         const pk = paidKey(grp.id, ym, item.memberId);
         if (!localStorage.getItem(pk)) {
@@ -1992,7 +2576,41 @@ button:disabled{opacity:.42;cursor:default}
   });
 
   // Report / Unpaid Notice Generator
-  function buildReportText() {
+  function applyHideNamesUI() {
+    ['repHideNames', 'unpaidHideNames'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('on', !!state.hideNames);
+      el.setAttribute('aria-checked', String(!!state.hideNames));
+    });
+  }
+  function setHideNames(on) {
+    state.hideNames = !!on;
+    sessionStorage.setItem('dues_hide_names', state.hideNames ? '1' : '0');
+    applyHideNamesUI();
+    const box = document.getElementById('reportPreview');
+    if (box) box.textContent = buildReportText();
+  }
+  /* 브라우저 클립보드 API 없이 — 안드로이드 웹뷰 호환용 execCommand 복사 */
+  function copyToClipboardCompat(text) {
+    let copied = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch {}
+    return copied;
+  }
+
+  function buildReportText(modeOverride) {
+    const mode = modeOverride || state.reportMode;
     const { groups, txs, members } = getStateData();
     const grp = currentGroup(groups);
     const gTxs = txs.filter(t => t.groupId === grp.id);
@@ -2001,9 +2619,40 @@ button:disabled{opacity:.42;cursor:default}
       .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'));
     const [y, m] = state.ym.split('-').map(Number);
 
+    if (mode === 'multi') {
+      const sum = computeUnpaidSummary(grp, gMems, gTxs);
+      const range = rangeText(sum.start, sum.end);
+      const lines = [`[${grp.name}] 누적 미납 안내 (${range})`, ''];
+      if (sum.unpaidCount === 0) {
+        lines.push('조회 기간에 미납이 없습니다. 전원 납부 완료됐습니다! 감사합니다.');
+        return lines.join('\n');
+      }
+      lines.push('안녕하세요! 아직 납부 확인이 안 된 회비가 있어 안내드립니다.');
+      lines.push(`• 미납: ${sum.unpaidMembers}명 · ${sum.unpaidCount}건 · 총 ${fmtWon(sum.unpaidTotal)}`);
+      if (grp.accountNote) lines.push(`• 입금 계좌: ${grp.accountNote}`);
+      lines.push('');
+      if (state.hideNames) {
+        sum.months.forEach(ym => {
+          let cnt = 0, amt = 0;
+          sum.rows.forEach(r => {
+            if (r.unpaid.includes(ym)) { cnt++; amt += r.fee; }
+          });
+          if (cnt > 0) lines.push(`• ${monthShortLabel(ym, sum.curYear)}: ${cnt}명 · ${fmtWon(amt)}`);
+        });
+      } else {
+        sum.rows.forEach(r => {
+          lines.push(`• ${r.mem.name} (${monthsListText(r.unpaid, sum.curYear)} 미납 · ${fmtWon(r.total)})`);
+        });
+      }
+      lines.push('');
+      lines.push('납부 후 말씀해 주시면 바로 반영하겠습니다!');
+      return lines.join('\n');
+    }
+
     let prevBal = 0, mIn = 0, mOut = 0;
     const mTxs = [];
     gTxs.forEach(t => {
+      if (t.skipBalance) return;   /* 기존 대여 정리분은 정산 금액에서도 제외 */
       const amt = Number(t.amount || 0);
       if ((t.date || '') < `${state.ym}-01`) {
         prevBal += t.type === 'in' ? amt : -amt;
@@ -2023,7 +2672,7 @@ button:disabled{opacity:.42;cursor:default}
       else unpaidList.push(mem.name);
     });
 
-    if (state.reportMode === 'settle') {
+    if (mode === 'settle') {
       const lines = [
         `[${grp.name}] ${y}년 ${m}월 회비 정산`,
         '',
@@ -2032,6 +2681,8 @@ button:disabled{opacity:.42;cursor:default}
         `• ${m}월 출금: -${fmtWon(mOut)}`,
         `• 현재 잔액: ${fmtWon(endBal)}`
       ];
+      const loan = computeLoans(grp, gMems, gTxs);
+      if (loan.outstanding > 0) lines.push(`• 빌려준 돈(미상환) 합계: ${fmtWon(loan.outstanding)}`);
       if (gMems.length > 0) {
         lines.push(`• 납부 현황: ${paidList.length}/${gMems.length}명 완료`);
       }
@@ -2045,7 +2696,7 @@ button:disabled{opacity:.42;cursor:default}
       if (grp.accountNote) lines.push('', `입금 계좌: ${grp.accountNote}`);
       return lines.join('\n');
     } else {
-      const hideNames = document.getElementById('repHideNames').classList.contains('on');
+      const hideNames = state.hideNames;
       const lines = [
         `[${grp.name}] ${m}월 회비 납부 안내`,
         '',
@@ -2072,7 +2723,9 @@ button:disabled{opacity:.42;cursor:default}
     state.reportMode = mode || 'settle';
     document.getElementById('repTabSettle').classList.toggle('active', state.reportMode === 'settle');
     document.getElementById('repTabUnpaid').classList.toggle('active', state.reportMode === 'unpaid');
-    document.getElementById('repHideNamesRow').style.display = state.reportMode === 'unpaid' ? 'flex' : 'none';
+    document.getElementById('repTabMulti').classList.toggle('active', state.reportMode === 'multi');
+    document.getElementById('repHideNamesRow').style.display = state.reportMode === 'settle' ? 'none' : 'flex';
+    applyHideNamesUI();
     document.getElementById('reportPreview').textContent = buildReportText();
     openModal('reportOverlay');
   }
@@ -2081,29 +2734,13 @@ button:disabled{opacity:.42;cursor:default}
   document.getElementById('btnStatsReport').addEventListener('click', () => openReportModal('settle'));
   document.getElementById('repTabSettle').addEventListener('click', () => openReportModal('settle'));
   document.getElementById('repTabUnpaid').addEventListener('click', () => openReportModal('unpaid'));
-  document.getElementById('repHideNames').addEventListener('click', (e) => {
-    const sw = e.currentTarget;
-    const on = !sw.classList.contains('on');
-    sw.classList.toggle('on', on);
-    sw.setAttribute('aria-checked', String(on));
-    document.getElementById('reportPreview').textContent = buildReportText();
-  });
+  document.getElementById('repTabMulti').addEventListener('click', () => openReportModal('multi'));
+  document.getElementById('repHideNames').addEventListener('click', () => setHideNames(!state.hideNames));
+  document.getElementById('unpaidHideNames').addEventListener('click', () => setHideNames(!state.hideNames));
   document.getElementById('btnCopyReport').addEventListener('click', () => {
     const box = document.getElementById('reportPreview');
     const text = box.textContent;
-    let copied = false;
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      copied = document.execCommand('copy');
-      ta.remove();
-    } catch {}
+    const copied = copyToClipboardCompat(text);
     try {
       const range = document.createRange();
       range.selectNodeContents(box);
@@ -2112,6 +2749,77 @@ button:disabled{opacity:.42;cursor:default}
       sel.addRange(range);
     } catch {}
     showToast(copied ? '안내문을 복사했어요! 카톡에 붙여넣기 하세요' : '전체 선택했어요! 길게 눌러 복사하세요');
+  });
+
+  /* 미납 한눈에: 보기 전환 · 기간 선택 · 누적 미납 안내문 복사 */
+  document.querySelectorAll('#memberViewSeg .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mview = btn.dataset.mview === 'unpaid' ? 'unpaid' : 'month';
+      sessionStorage.setItem('dues_mview', state.mview);
+      render();
+    });
+  });
+  function setUnpaidStart(ym) {
+    if (!validYm(ym)) return;
+    const cur = currentYm();
+    if (ym > cur) ym = cur;
+    state.unpaidRange = 'custom';
+    state.unpaidStart = ym;
+    sessionStorage.setItem('dues_unpaid_range', state.unpaidRange);
+    sessionStorage.setItem('dues_unpaid_start', ym);
+    render();
+  }
+  function currentUnpaidEarliest() {
+    const { groups, txs } = getStateData();
+    const grp = currentGroup(groups);
+    return groupEarliestYm(grp, txs.filter(t => t.groupId === grp.id)) || currentYm();
+  }
+  function currentUnpaidStart() {
+    const { groups, txs } = getStateData();
+    const grp = currentGroup(groups);
+    return resolveUnpaidStart(grp, txs.filter(t => t.groupId === grp.id), currentYm());
+  }
+  document.querySelectorAll('#unpaidRanges .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.unpaidRange = p.dataset.range || 'all';
+      state.unpaidStart = '';
+      sessionStorage.setItem('dues_unpaid_range', state.unpaidRange);
+      sessionStorage.setItem('dues_unpaid_start', '');
+      render();
+    });
+  });
+  document.getElementById('unpaidStart').addEventListener('change', (e) => {
+    const v = String(e.target.value || '').slice(0, 7);
+    if (validYm(v)) setUnpaidStart(v);
+    else render();
+  });
+  document.getElementById('unpaidStartPrev').addEventListener('click', () => {
+    const next = addMonths(currentUnpaidStart(), -1);
+    if (next < currentUnpaidEarliest()) return;   /* 기록이 있는 첫 달보다 앞으로는 못 간다 */
+    setUnpaidStart(next);
+  });
+  document.getElementById('unpaidStartNext').addEventListener('click', () => {
+    const start = currentUnpaidStart();
+    if (start >= currentYm()) return;
+    setUnpaidStart(addMonths(start, 1));
+  });
+  document.getElementById('btnOpenUnpaidAll').addEventListener('click', () => openReportModal('multi'));
+  document.getElementById('btnCopyUnpaidAll').addEventListener('click', () => {
+    const text = buildReportText('multi');
+    const copied = copyToClipboardCompat(text);
+    if (copied) {
+      showToast('누적 미납 안내문을 복사했어요! 카톡에 붙여넣기 하세요');
+    } else {
+      openReportModal('multi');
+      showToast('미리보기에서 길게 눌러 복사해 주세요');
+    }
+  });
+  document.getElementById('loanBadge').addEventListener('click', () => {
+    state.tab = 'stats';
+    sessionStorage.setItem('dues_tab', state.tab);
+    render();
+    const el = document.getElementById('loanCard');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
   });
 
   // Transaction Modal + Receipt Image Compression
@@ -2131,6 +2839,14 @@ button:disabled{opacity:.42;cursor:default}
       });
       box.appendChild(b);
     });
+    const isLoanCat = state.txType === 'out' && state.txCat === '대여';
+    const isRepayCat = state.txType === 'in' && state.txCat === '상환';
+    const hint = document.getElementById('txLoanHint');
+    if (hint) hint.style.display = (isLoanCat || isRepayCat) ? 'block' : 'none';
+    const skipRow = document.getElementById('txSkipRow');
+    if (skipRow) skipRow.style.display = isLoanCat ? 'flex' : 'none';
+    const memLabel = document.getElementById('txMemberLabel');
+    if (memLabel) memLabel.textContent = (isLoanCat || isRepayCat) ? '회원 (대여·상환 대상 이름)' : '회원 (선택)';
   }
   function setTxType(type) {
     state.txType = type;
@@ -2180,6 +2896,7 @@ button:disabled{opacity:.42;cursor:default}
       sel.value = tx.memberId || '';
       document.getElementById('txDate').value = tx.date || todayStr();
       document.getElementById('txMemo').value = tx.memo || '';
+      document.getElementById('txSkipBalance').checked = Boolean(tx.skipBalance);
     } else {
       state.txCat = '회비';
       setTxType('in');
@@ -2187,6 +2904,7 @@ button:disabled{opacity:.42;cursor:default}
       sel.value = '';
       document.getElementById('txDate').value = todayStr().startsWith(state.ym) ? todayStr() : `${state.ym}-01`;
       document.getElementById('txMemo').value = '';
+      document.getElementById('txSkipBalance').checked = false;
     }
     openModal('txOverlay');
   }
@@ -2245,6 +2963,14 @@ button:disabled{opacity:.42;cursor:default}
       document.getElementById('txAmount').focus();
       return;
     }
+    const isLoanCat = (state.txType === 'out' && state.txCat === '대여') || (state.txType === 'in' && state.txCat === '상환');
+    const memVal = document.getElementById('txMember').value || '';
+    const memoVal = document.getElementById('txMemo').value.trim();
+    if (isLoanCat && !memVal && !memoVal) {
+      showToast('대여·상환 대상 이름을 선택하거나 적어 주세요');
+      document.getElementById('txMemo').focus();
+      return;
+    }
     const { groups } = getStateData();
     const grp = currentGroup(groups);
     if (!localStorage.getItem(KEY_GROUPS)) saveGroups(groups);
@@ -2263,12 +2989,15 @@ button:disabled{opacity:.42;cursor:default}
       type: state.txType,
       amount: Math.round(amount),
       category: state.txCat,
-      memberId: document.getElementById('txMember').value || '',
+      memberId: memVal,
       date,
-      memo: document.getElementById('txMemo').value.trim(),
+      memo: memoVal,
       hasReceipt,
       createdAt: prev?.createdAt || Date.now()
     };
+    if (state.txType === 'out' && state.txCat === '대여' && document.getElementById('txSkipBalance').checked) {
+      tx.skipBalance = true;   /* 기존 대여 정리: 잔액·월 합계 제외, 빌려준 돈 목록에만 합산 */
+    }
     localStorage.setItem(id, JSON.stringify(tx));
     if (state.receiptChanged) {
       try {
@@ -2481,11 +3210,11 @@ button:disabled{opacity:.42;cursor:default}
     const lines = [header.join(',')];
     rows.forEach(t => {
       const amt = Number(t.amount || 0);
-      bal += t.type === 'in' ? amt : -amt;
+      if (!t.skipBalance) bal += t.type === 'in' ? amt : -amt;
       const memName = t.memberId ? (gMems.find(m => m.id === t.memberId)?.name || '') : '';
       const cols = [
         t.date || '', t.type === 'in' ? '입금' : '출금', t.category || '', memName,
-        t.type === 'in' ? amt : '', t.type === 'out' ? amt : '', bal, t.memo || ''
+        t.type === 'in' ? amt : '', t.type === 'out' ? amt : '', bal, (t.memo || '') + (t.skipBalance ? ' [기존 대여·잔액 제외]' : '')
       ].map(v => `"${String(v).replace(/"/g, '""')}"`);
       lines.push(cols.join(','));
     });
@@ -2879,11 +3608,13 @@ button:disabled{opacity:.42;cursor:default}
     showToast(syncCfg.images ? '영수증 사진도 시트에 함께 저장해요' : '영수증 사진은 이 기기에만 저장해요');
   });
 
+  applyHideNamesUI();
   render();
   renderSyncStatus();
   if (syncUrl() && syncCfg.auto) setTimeout(() => { silentPull(false); }, 700);
   /* 자가 점검용 (QA 스크립트에서만 사용 · 화면에는 아무 영향 없음) */
   window.__duesSync = { silentPull, pushSheet, pullSheet: doPullSheet, isEditingNow, state: () => ({ syncCfg: Object.assign({}, syncCfg), pendingRemote: !!pendingRemote }) };
+  window.__duesUnpaid = { summary: () => { const g = getStateData(); const grp = currentGroup(g.groups); const gTxs = g.txs.filter(t => t.groupId === grp.id); const gMems = g.members.filter(m => m.groupId === grp.id).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko')); return { unpaid: computeUnpaidSummary(grp, gMems, gTxs), loan: computeLoans(grp, gMems, gTxs) }; } };
 
   /* 홈 화면에 앱처럼 설치되도록 서비스 워커 등록 (인터넷 있으면 조용히) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
