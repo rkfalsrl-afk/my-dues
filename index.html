@@ -4057,7 +4057,7 @@ button:disabled{opacity:.42;cursor:default}
   /* 홈 화면에 앱처럼 설치되도록 서비스 워커 등록 (인터넷 있으면 조용히) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { scope: '/my-dues/' }).catch(() => {});
     });
   }
 })();
