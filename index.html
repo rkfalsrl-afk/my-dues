@@ -1122,6 +1122,9 @@ button:disabled{opacity:.42;cursor:default}
       <span>납부 체크 시 장부에 입금 자동 기록</span>
       <button type="button" class="switch on" id="grpAutoSync" role="switch" aria-checked="true" aria-label="장부 자동 기록"></button>
     </div>
+    <button type="button" class="btn full" id="btnOpenSyncFromGroup">
+      <svg class="glyph sm"><use href="#glyph-cloud"></use></svg>구글 시트 동기화 설정 열기
+    </button>
     <div class="sheet-actions">
       <button type="button" class="btn danger" id="btnGrpDelete" style="display:none;flex:0 0 auto">
         <svg class="glyph sm"><use href="#glyph-trash"></use></svg>모임 삭제
@@ -2255,7 +2258,9 @@ button:disabled{opacity:.42;cursor:default}
     const prevRaw = state.editingTxId ? localStorage.getItem(id) : null;
     const prevImgRaw = state.editingTxId ? localStorage.getItem(imgKey(id)) : null;
     const prev = safeParse(prevRaw, null);
-    const hasReceipt = Boolean(state.editingReceiptData);
+    const hasReceipt = state.receiptChanged
+      ? Boolean(state.editingReceiptData)
+      : Boolean((prev && prev.hasReceipt) || state.editingReceiptData);
 
     const tx = {
       id,
@@ -2832,6 +2837,10 @@ button:disabled{opacity:.42;cursor:default}
     return true;
   }
   document.getElementById('btnSync').addEventListener('click', openSyncModal);
+  document.getElementById('btnOpenSyncFromGroup').addEventListener('click', () => {
+    closeModal('grpOverlay');
+    setTimeout(openSyncModal, 60);
+  });
   document.getElementById('btnSyncSave').addEventListener('click', () => {
     if (!readSyncUrlInput()) return;
     showToast(syncUrl() ? '시트 주소를 저장했어요. [연결 테스트]로 확인해 보세요' : '시트 주소를 지웠어요. 이 기기에만 저장합니다');
