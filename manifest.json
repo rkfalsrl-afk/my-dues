@@ -1,0 +1,21 @@
+{
+  "name": "회비 장부",
+  "short_name": "회비장부",
+  "description": "나만 쓰는 회비 기록 장부 — 문자·카톡 복붙 자동 입력, 1초 전원 납부 체크, 카톡방 정산·미납 안내문, 영수증 사진, 구글 시트 동기화.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F1F4F8",
+  "theme_color": "#162238",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
