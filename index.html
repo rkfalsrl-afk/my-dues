@@ -3717,7 +3717,7 @@ body.loan-mode .quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
     document.getElementById('memName').value = mem ? mem.name : '';
     /* 대출/대여 장부에는 월 회비 칸이 없다 */
     document.getElementById('memFeeField').style.display = loanMode ? 'none' : 'flex';
-    document.getElementById('memFee').value = loanMode ? 0 : (mem ? (mem.fee ?? '') : (grp.defaultFee || ''));
+    document.getElementById('memFee').value = loanMode ? 0 : (mem ? (mem.fee ?? '') : (grp.defaultFee ?? ''));   /* 모임 회비 0원이면 빈칸 대신 0 */
     document.getElementById('memNote').value = mem ? (mem.note || '') : '';
     openModal('memOverlay');
   }
@@ -3799,7 +3799,7 @@ body.loan-mode .quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
       state.grpType = groupType(grp);
       document.getElementById('grpModalTitle').textContent = '모임 설정';
       document.getElementById('grpName').value = grp.name;
-      document.getElementById('grpFee').value = Number(grp.defaultFee) > 0 ? grp.defaultFee : 30000;
+      document.getElementById('grpFee').value = (grp.defaultFee === 0 || Number(grp.defaultFee) > 0) ? grp.defaultFee : 30000;   /* 0원으로 저장한 회비도 그대로 보여 준다 */
       document.getElementById('grpAccount').value = grp.accountNote || '';
       const on = grp.autoSync !== false;
       sw.classList.toggle('on', on);
@@ -4068,6 +4068,14 @@ body.loan-mode .quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     del.forEach(k => localStorage.removeItem(k));
   }
+  /* 이 기기에 저장된 장부가 있는가 (회비 기록·회원·납부·모임 목록 중 하나라도) — 빈 기기 판단용 */
+  function localDataSummary() {
+    const c = countKeys(collectDataKeys(false));
+    return { txs: c.txs, members: c.members, paid: c.paid, groups: c.groups,
+      has: (c.txs + c.members + c.paid + c.groups) > 0 };
+  }
+  let emptyPushWarned = false;
+
   function applyRemoteKeys(keys) {
     syncMute = true;
     try {
@@ -4147,6 +4155,26 @@ body.loan-mode .quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 
   function pushSheet(silent) {
     if (!syncUrl()) { if (!silent) showToast('구글 시트 주소를 먼저 넣어 주세요'); return Promise.resolve(false); }
+    if (syncBusy) { if (!silent) showToast('시트와 주고받는 중이에요. 잠시만요'); return Promise.resolve(false); }
+    /* ★ 빈 기기의 장부가 시트의 기존 자료를 덮어쓰지 않게 막는다 (2026-12-23)
+       — 이 기기에 회비 기록·회원·모임 목록이 하나도 없으면 자동 저장(silent)은 건너뛰고,
+          수동 [시트로 올리기]도 한 번 더 확인한다. */
+    if (!localDataSummary().has) {
+      if (silent) {
+        if (!emptyPushWarned) {
+          emptyPushWarned = true;
+          showToast('이 기기에 장부 기록이 없어 자동 저장을 건너뛰었습니다 · 시트에서 먼저 불러와 주세요');
+        }
+        return Promise.resolve(false);
+      }
+      openConfirm('시트를 빈 장부로 올릴까요?', '이 기기에는 회비 기록도 회원도 없습니다.\n이대로 올리면 구글 시트에 저장된 장부도 모두 비워집니다.', '비우고 올리기', () => { pushSheetNow(false); });
+      return Promise.resolve(false);
+    }
+    emptyPushWarned = false;
+    return pushSheetNow(silent);
+  }
+
+  function pushSheetNow(silent) {
     if (syncBusy) { if (!silent) showToast('시트와 주고받는 중이에요. 잠시만요'); return Promise.resolve(false); }
     syncBusy = true;
     const payload = buildPayload();
@@ -4264,9 +4292,37 @@ body.loan-mode .quick-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
     closeModal('grpOverlay');
     setTimeout(openSyncModal, 60);
   });
+  /* 주소를 새로 저장한 직후 — 시트에 자료가 있는지 확인(ping)해서
+     빈 새 기기면 자동으로 불러오고, 이 기기에도 자료가 있으면 물어본다 (자동으로 덮어쓰지 않는다) */
+  function checkSheetAfterUrlSave() {
+    if (!syncUrl() || syncBusy) return;
+    syncBusy = true;
+    syncApi('ping', null, 'GET').then(res => {
+      syncBusy = false;
+      markSyncOk(res.lastSavedAt || '');
+      const c = res.counts || {};
+      const remote = (c.txs || 0) + (c.members || 0) + (c.paid || 0) + (c.groups || 0);
+      if (remote <= 0) { showToast('시트 주소를 저장했어요 · 시트에는 아직 저장된 장부가 없습니다'); return; }
+      if (!localDataSummary().has) {
+        showToast('시트에 저장된 장부를 이 기기로 불러옵니다');
+        doPullSheet(true);
+      } else {
+        openConfirm('시트에 저장된 장부가 있어요',
+          `구글 시트에 거래 ${c.txs || 0}건 · 회원 ${c.members || 0}명이 저장되어 있습니다.\n[시트에서 불러오기]를 누르면 이 기기의 장부가 시트 자료로 바뀝니다.`,
+          '시트에서 불러오기', () => { doPullSheet(true); });
+      }
+    }).catch(err => {
+      syncBusy = false;
+      markSyncErr(err);
+      showToast('시트 주소는 저장했어요 · 연결 확인 실패: ' + (err.message || err));
+    });
+  }
   document.getElementById('btnSyncSave').addEventListener('click', () => {
+    const before = syncUrl();
     if (!readSyncUrlInput()) return;
-    showToast(syncUrl() ? '시트 주소를 저장했어요. [연결 테스트]로 확인해 보세요' : '시트 주소를 지웠어요. 이 기기에만 저장합니다');
+    if (!syncUrl()) { showToast('시트 주소를 지웠어요. 이 기기에만 저장합니다'); return; }
+    if (syncUrl() !== before) { checkSheetAfterUrlSave(); return; }
+    showToast('시트 주소를 저장했어요. [연결 테스트]로 확인해 보세요');
   });
   document.getElementById('btnSyncPing').addEventListener('click', () => {
     if (!readSyncUrlInput()) return;
